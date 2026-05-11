@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ansh Lakkad Portfolio</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#C9A86A',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.8s ease-out forwards',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C9A86A; }
+
+    /* PDF embed styling */
+    .pdf-container {
+      width: 100%;
+      height: 600px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,106,0.2);
+    }
+    .pdf-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useState } = React;
+
+    function AnshLakkadPortfolio() {
+      // ✅ Place your actual resume PDF in the same folder as index.html
+      // and update this filename to match:
+      const resumeFile = './Ansh_Lakkad_Resume_v2.pdf';
+
+      useEffect(() => {
+        lucide.createIcons();
+      }, []);
+
+      const projects = [
+        {
+          title: 'Portfolio & UI/UX Design',
+          desc: 'Premium frontend portfolio and UI/UX design project with smooth animations, luxury layouts and futuristic modern interface design.',
+          tech: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind'],
+          link: 'https://github.com/ansh0805'
+        },
+        {
+          title: 'AI Content Analyzer',
+          desc: 'An AI/ML based application to analyze raw data and generate rich insights using Python and modern frontend techniques.',
+          tech: ['Python', 'AI/ML', 'Data Science'],
+          link: 'https://github.com/ansh0805'
+        },
+        {
+          title: 'Robust Mobile App',
+          desc: 'A fully functional application designed for scalability utilizing C++, JavaScript, and advanced styling architectures.',
+          tech: ['JavaScript', 'C++', 'Mobile Dev'],
+          link: 'https://github.com/ansh0805'
+        }
+      ];
+
+      const skills = [
+        { name: 'HTML & CSS', icon: 'file-code-2' },
+        { name: 'JavaScript & React', icon: 'code-2' },
+        { name: 'Python & C++', icon: 'terminal' },
+        { name: 'AI / ML', icon: 'brain-circuit' },
+        { name: 'UI/UX Design', icon: 'pen-tool' },
+        { name: 'Frontend Dev', icon: 'layout' }
+      ];
+
+      return (
+        <div className="bg-[#050505] text-white overflow-x-hidden min-h-screen selection:bg-gold selection:text-black font-sans">
+          {/* Animated Background Orbs */}
+          <div className="fixed inset-0 -z-10 overflow-hidden">
+            <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-gold/10 blur-[150px] rounded-full animate-pulse-slow" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-gold/5 blur-[150px] rounded-full animate-pulse-slow" style={{ animationDelay: '2s' }} />
+          </div>
+
+          {/* Navbar */}
+          <header className="fixed top-0 left-0 w-full z-50 px-6 pt-5">
+            <div className="max-w-7xl mx-auto border border-gold/20 bg-black/60 backdrop-blur-xl rounded-full px-8 py-4 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+              <h1 className="text-gold font-black text-xl tracking-widest uppercase flex items-center gap-2">
+                <i data-lucide="sparkles" className="w-5 h-5"></i> Ansh
+              </h1>
+              <nav className="hidden md:flex items-center gap-10 text-xs font-semibold text-zinc-400 uppercase tracking-[0.2em]">
+                <a href="#home" className="hover:text-gold transition-all duration-300">Home</a>
+                <a href="#about" className="hover:text-gold transition-all duration-300">About</a>
+                <a href="#skills" className="hover:text-gold transition-all duration-300">Skills</a>
+                <a href="#projects" className="hover:text-gold transition-all duration-300">Projects</a>
+                <a href="#contact" className="hover:text-gold transition-all duration-300">Contact</a>
+              </nav>
+            </div>
+          </header>
+
+          {/* ✅ Hero Section — centered, no profile photo */}
+          <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-32">
+            <div className="max-w-4xl mx-auto w-full text-center animate-fade-up">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-gold/30 bg-gold/5 text-gold uppercase tracking-[0.3em] text-xs font-bold mb-8 shadow-[0_0_20px_rgba(201,168,106,0.1)]">
+                <i data-lucide="code" className="w-4 h-4"></i>
+                Software Developer
+              </div>
+
+              <h1 className="text-6xl md:text-8xl font-black leading-[1.1] mb-8 tracking-tight">
+                Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-yellow-200 italic">premium</span>
+                <br />
+                digital experiences.
+              </h1>
+
+              <p className="text-zinc-400 text-xl leading-relaxed max-w-2xl mx-auto mb-12 font-light">
+                I'm <strong className="text-white font-semibold">Ansh Lakkad</strong>, a Computer Engineering student focused on highly refined frontend development, intelligent AI/ML systems, and modern interactive web aesthetics.
+              </p>
+
+              <div className="flex flex-wrap gap-5 justify-center">
+                <a
+                  href="#projects"
+                  className="px-8 py-4 bg-gradient-to-r from-gold to-[#a88647] text-black font-bold rounded-full hover:scale-105 transition-all duration-500 shadow-[0_0_30px_rgba(201,168,106,0.4)] flex items-center gap-2"
+                >
+                  View Projects <i data-lucide="arrow-right" className="w-5 h-5"></i>
+                </a>
+                <a
+                  href={resumeFile}
+                  download="Ansh_Lakkad_Resume_v2.pdf"
+                  className="px-8 py-4 border border-gold/30 rounded-full hover:bg-gold/10 transition-all duration-500 flex items-center gap-2"
+                >
+                  <i data-lucide="download" className="w-5 h-5"></i> Resume
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* About Section */}
+          <section id="about" className="py-32 px-6 border-t border-white/5 relative">
+            <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+              <div className="animate-fade-up">
+                <p className="text-gold uppercase tracking-[0.3em] text-sm font-bold mb-6 flex items-center gap-2">
+                  <i data-lucide="user" className="w-4 h-4"></i> About Me
+                </p>
+                <h2 className="text-4xl md:text-6xl font-black leading-tight mb-8">
+                  Engineering futuristic <br />interfaces & systems.
+                </h2>
+                <p className="text-zinc-400 text-lg leading-relaxed mb-8">
+                  Passionate about bridging the gap between design and engineering. My goal is to build highly scalable applications and explore the boundaries of Artificial Intelligence & Machine Learning.
+                </p>
+                <div className="border border-white/10 rounded-[30px] p-10 bg-gradient-to-b from-[#111] to-[#0a0a0a] hover:border-gold/30 transition-all duration-500 shadow-xl">
+                  <p className="text-gold text-xs font-bold uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
+                    <i data-lucide="graduation-cap" className="w-4 h-4"></i> Education
+                  </p>
+                  <h3 className="text-2xl font-black mb-3">B.Tech Computer Engineering</h3>
+                  <p className="text-zinc-400 leading-relaxed mb-6">
+                    Madhuben & Bhanubhai Patel Institute of Technology <br/> Anand, Gujarat
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                    <span className="px-4 py-2 bg-white/5 rounded-full border border-white/10">2023 – 2027</span>
+                    <span className="px-4 py-2 bg-gold/10 text-gold rounded-full border border-gold/20">CGPA: 7.20 / 10</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="skills" className="grid grid-cols-2 gap-5 animate-fade-up" style={{ animationDelay: '0.2s' }}>
+                {skills.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="group border border-white/10 rounded-[30px] bg-gradient-to-br from-[#111] to-[#080808] p-8 hover:border-gold/40 hover:-translate-y-1 transition-all duration-500 flex flex-col justify-between"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-zinc-500 group-hover:text-gold group-hover:bg-gold/10 transition-all duration-500 mb-6">
+                      <i data-lucide={skill.icon} className="w-6 h-6"></i>
+                    </div>
+                    <div>
+                      <div className="text-gold text-xs font-bold uppercase tracking-[0.2em] mb-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
+                        Expertise
+                      </div>
+                      <h3 className="text-xl font-bold group-hover:text-white text-zinc-300 transition-all duration-500">
+                        {skill.name}
+                      </h3>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Projects Section */}
+          <section id="projects" className="py-32 px-6 border-t border-white/5">
+            <div className="max-w-7xl mx-auto">
+              <div className="mb-20 text-center animate-fade-up">
+                <p className="text-gold uppercase tracking-[0.3em] text-sm font-bold mb-4 flex items-center justify-center gap-2">
+                  <i data-lucide="briefcase" className="w-4 h-4"></i> Selected Work
+                </p>
+                <h2 className="text-5xl md:text-7xl font-black leading-none">Featured Projects</h2>
+              </div>
+              <div className="grid lg:grid-cols-3 gap-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
+                {projects.map((project, index) => (
+                  <div
+                    key={project.title}
+                    className="group flex flex-col border border-white/10 rounded-[30px] bg-[#0a0a0a] hover:bg-[#111] hover:border-gold/30 transition-all duration-500 overflow-hidden"
+                  >
+                    <div className="p-10 flex-1">
+                      <div className="flex justify-between items-start mb-8">
+                        <p className="text-zinc-600 font-black text-2xl">0{index + 1}</p>
+                        <a href={project.link} target="_blank" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 group-hover:bg-gold group-hover:text-black transition-all duration-500 transform group-hover:rotate-45">
+                          <i data-lucide="arrow-up-right" className="w-5 h-5"></i>
+                        </a>
+                      </div>
+                      <h3 className="text-3xl font-black mb-4 group-hover:text-gold transition-colors duration-500">{project.title}</h3>
+                      <p className="text-zinc-400 text-base leading-relaxed mb-8">{project.desc}</p>
+                      <div className="flex flex-wrap gap-2 mt-auto">
+                        {project.tech.map((item) => (
+                          <span key={item} className="px-3 py-1 rounded-full border border-white/10 text-zinc-300 text-xs font-semibold uppercase tracking-wider bg-white/5">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ✅ Resume Section — PDF embedded + working download */}
+          <section className="py-32 px-6 border-t border-white/5">
+            <div className="max-w-5xl mx-auto animate-fade-up">
+              <div className="text-center mb-12">
+                <p className="text-gold uppercase tracking-[0.3em] text-sm font-bold mb-4 flex items-center justify-center gap-2">
+                  <i data-lucide="file-text" className="w-4 h-4"></i> Resume
+                </p>
+                <h2 className="text-4xl md:text-6xl font-black mb-6">View & Download My Resume</h2>
+                <p className="text-zinc-400 text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                  Dive deeper into my technical skills, educational background, and software development journey.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center gap-6 mb-12">
+                  <a
+                    href={resumeFile}
+                    download="Ansh_Lakkad_Resume_v2.pdf"
+                    className="px-10 py-5 bg-gold text-black font-black uppercase tracking-widest rounded-full hover:scale-105 transition-all duration-500 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(201,168,106,0.3)]"
+                  >
+                    <i data-lucide="download" className="w-5 h-5"></i> Download PDF
+                  </a>
+                  <a
+                    href={resumeFile}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-10 py-5 border border-white/20 rounded-full font-bold uppercase tracking-widest hover:bg-white/5 hover:border-gold/50 transition-all duration-500 flex items-center justify-center gap-2"
+                  >
+                    <i data-lucide="external-link" className="w-5 h-5"></i> Open in New Tab
+                  </a>
+                </div>
+              </div>
+
+              {/* ✅ Embedded PDF preview */}
+              <div className="pdf-container shadow-2xl">
+                <iframe
+                  src={resumeFile + '#toolbar=1&navpanes=0&scrollbar=1'}
+                  title="Ansh Lakkad Resume"
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <p className="text-center text-zinc-600 text-sm mt-4">
+                Can't see the PDF? <a href={resumeFile} download="Ansh_Lakkad_Resume_v2.pdf" className="text-gold hover:underline">Download it directly</a>.
+              </p>
+            </div>
+          </section>
+
+          {/* Contact Section */}
+          <section id="contact" className="py-32 px-6 border-t border-white/5">
+            <div className="max-w-5xl mx-auto text-center animate-fade-up">
+              <p className="text-gold uppercase tracking-[0.3em] text-sm font-bold mb-4 flex items-center justify-center gap-2">
+                <i data-lucide="mail" className="w-4 h-4"></i> Contact
+              </p>
+              <h2 className="text-5xl md:text-7xl font-black leading-tight mb-8">
+                Let's build something <br/> <span className="text-gold italic">extraordinary.</span>
+              </h2>
+              <p className="text-zinc-400 text-xl leading-relaxed max-w-2xl mx-auto mb-16">
+                Available for frontend projects, app development roles, and creative digital collaborations.
+              </p>
+              <div className="grid md:grid-cols-3 gap-6">
+                <a href="mailto:anshansh0999@gmail.com" className="group border border-white/10 rounded-[30px] p-10 bg-[#0a0a0a] hover:bg-white/5 hover:border-gold/30 transition-all duration-500 flex flex-col items-center">
+                  <div className="w-14 h-14 rounded-full bg-gold/10 text-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i data-lucide="mail" className="w-6 h-6"></i>
+                  </div>
+                  <p className="text-white font-bold mb-2">Email Me</p>
+                  <p className="text-zinc-500 text-sm">anshansh0999@gmail.com</p>
+                </a>
+                <a href="tel:+919898409048" className="group border border-white/10 rounded-[30px] p-10 bg-[#0a0a0a] hover:bg-white/5 hover:border-gold/30 transition-all duration-500 flex flex-col items-center">
+                  <div className="w-14 h-14 rounded-full bg-gold/10 text-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i data-lucide="phone" className="w-6 h-6"></i>
+                  </div>
+                  <p className="text-white font-bold mb-2">Call Me</p>
+                  <p className="text-zinc-500 text-sm">+91 9898409048</p>
+                </a>
+                <a href="https://github.com/ansh0805" target="_blank" rel="noopener noreferrer" className="group border border-white/10 rounded-[30px] p-10 bg-[#0a0a0a] hover:bg-white/5 hover:border-gold/30 transition-all duration-500 flex flex-col items-center">
+                  <div className="w-14 h-14 rounded-full bg-gold/10 text-gold flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <i data-lucide="github" className="w-6 h-6"></i>
+                  </div>
+                  <p className="text-white font-bold mb-2">GitHub</p>
+                  <p className="text-zinc-500 text-sm">ansh0805</p>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="border-t border-white/5 py-12 px-6">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+              <div className="text-gold font-black text-lg tracking-widest uppercase flex items-center gap-2">
+                <i data-lucide="sparkles" className="w-4 h-4"></i> Ansh
+              </div>
+              <p className="text-zinc-600 uppercase tracking-widest text-xs font-semibold">
+                © 2026 Designed & Developed by Ansh Lakkad
+              </p>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-500 hover:text-gold hover:border-gold/30 transition-colors">
+                  <i data-lucide="linkedin" className="w-4 h-4"></i>
+                </a>
+                <a href="https://github.com/ansh0805" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-500 hover:text-gold hover:border-gold/30 transition-colors">
+                  <i data-lucide="github" className="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<AnshLakkadPortfolio />);
+  </script>
+</body>
+</html>
